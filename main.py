@@ -15,7 +15,7 @@ from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 from auth import get_current_employee, security
 import chromadb
-
+from gemini_client import client
 import time
 
 app = FastAPI()
@@ -34,7 +34,7 @@ employees = {
 
 
 
-client = genai.Client()
+
 
 
 class AskRequest(BaseModel):

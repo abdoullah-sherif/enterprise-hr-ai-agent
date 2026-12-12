@@ -140,3 +140,39 @@ Expected behavior:
 
 Note: Tokens and signing secrets must never be committed
 or shared. This authentication setup is for demonstration only.
+
+
+
+## WSO2 AI Gateway Integration
+
+The application supports two Gemini connection modes:
+
+- Direct Mode: Connects to Google Gemini directly.
+- Gateway Mode: Routes model requests through WSO2 API Manager.
+
+Gateway Mode requires:
+- AI_GATEWAY_URL
+- WSO2_API_KEY
+
+TLS certificate verification is enabled by default.
+WSO2_TLS_VERIFY=false is permitted for local development only.
+
+## Agent Observability
+
+The agent integrates with WSO2 Agent Manager using
+AMP Instrumentation and OpenTelemetry.
+
+Required environment variables:
+- AMP_OTEL_ENDPOINT
+- AMP_AGENT_API_KEY
+
+The instrumentation captures:
+- FastAPI request traces
+- LangGraph workflow execution
+- Gemini model invocations
+- LLM input and output token usage
+
+Do not commit API keys, tokens, or production telemetry data.
+
+This integration was tested with WSO2 APIM 4.4.0
+and an externally hosted agent in WSO2 Agent Manager.

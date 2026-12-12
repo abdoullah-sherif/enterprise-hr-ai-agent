@@ -28,3 +28,9 @@ agent-test.json
 .idea/
 .DS_Store
 Thumbs.db
+
+
+# Local configuration and generated responses
+.env*
+agent-gateway-response.json
+gateway-response.json

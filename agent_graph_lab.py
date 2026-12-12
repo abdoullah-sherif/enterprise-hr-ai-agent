@@ -14,7 +14,7 @@ from google.genai import types
 from langgraph.graph import StateGraph, START, END
 from langgraph.runtime import Runtime
 
-
+from gemini_client import client as router_client
 # ==========================================
 # 1. Logging Configuration
 # ==========================================
@@ -64,7 +64,6 @@ class RouteChoice(str, Enum):
 # 3. Gemini Client
 # ==========================================
 
-router_client = genai.Client()
 
 
 # ==========================================
