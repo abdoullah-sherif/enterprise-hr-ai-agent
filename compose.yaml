@@ -1,6 +1,7 @@
 
 services:
   hr-agent:
+    build: .
     image: hr-ai-agent:day9
 
     ports:
