@@ -93,3 +93,50 @@ The demo evaluation covers:
 
 This project uses fictional HR policies and demo data.
 It is a portfolio project, not a production HR system.
+
+
+
+## Testing the AI Agent
+
+This project includes a demo JWT generator for local testing.
+
+The generator creates a 30-minute token for employee 101.
+
+Use the same HR_JWT_SECRET that was configured
+when starting the Docker container.
+
+### Generate a test token
+
+```powershell
+$env:HR_TEST_TOKEN = (python create_test_token.py).Trim()
+```
+
+### Test employee leave balance
+
+```powershell
+curl.exe -i "http://127.0.0.1:8001/employees/101/leave-balance" `
+  -H "Authorization: Bearer $env:HR_TEST_TOKEN"
+```
+
+Expected leave balance: 12 days.
+
+### Test the AI Agent
+
+```powershell
+'{"question":"Can I carry over 10 unused annual leave days?"}' |
+  Set-Content agent-test.json -Encoding ascii
+
+curl.exe -i "http://127.0.0.1:8001/ai/agent" `
+  -H "Authorization: Bearer $env:HR_TEST_TOKEN" `
+  -H "Content-Type: application/json" `
+  --data-binary "@agent-test.json"
+```
+
+Expected behavior:
+- LangGraph selects the policy route.
+- RAG retrieves the HR policy from ChromaDB.
+- Gemini explains that up to 5 days can be carried over.
+- The response includes PDF source references.
+
+Note: Tokens and signing secrets must never be committed
+or shared. This authentication setup is for demonstration only.
