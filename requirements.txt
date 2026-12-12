@@ -1,0 +1,12 @@
+
+fastapi
+uvicorn[standard]
+google-genai
+chromadb
+langgraph
+httpx
+PyJWT
+pypdf
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi
+opentelemetry-instrumentation-httpx

@@ -1,0 +1,14 @@
+
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+.env.*
+*.log
+chroma_data/
+.cache/
+*.p12
+*.pem
+*.key
+chroma_model_cache/

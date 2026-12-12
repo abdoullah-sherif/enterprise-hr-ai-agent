@@ -1,0 +1,30 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+*.p12
+*.pem
+*.key
+
+# Logs and tracing
+*.log
+
+# Vector database and model cache
+chroma_data/
+chroma_model_cache/
+.cache/
+
+# Local test files
+agent-test.json
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
